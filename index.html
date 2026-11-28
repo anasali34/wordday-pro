@@ -8,219 +8,142 @@
 
 /* بەخێر بێی ❤️ */
 <style>
-/* WORKDAY PRO — BLUE PREMIUM THEME */
+/* WORKDAY PRO — BLUE EDITION | NO GOLD */
+
 :root{
-  --bg:#061326;
-  --panel:#102542;
-  --gold:#55c8f2;
-  --muted:#a9bfd9;
-  --stroke:#24466c;
-  --white:#f4f9ff;
+  --gold:#38bdf8 !important;
+  --gold2:#818cf8 !important;
+  --accent:#22d3ee !important;
+  --blue:#2563eb;
+  --purple:#8b5cf6;
 }
 
-body{
-  background:
-    radial-gradient(ellipse at 10% 0%,#124d80 0,transparent 38%),
-    radial-gradient(ellipse at 90% 90%,#182b68 0,transparent 32%),
-    #061326;
-}
-
-header{
-  background:linear-gradient(135deg,#15375d,#0a1a31);
-  border-color:#55c8f244;
-}
-
-.logo,.auth-logo{
-  background:linear-gradient(145deg,#a9edff,#38a9e8,#1763b5);
-  color:#061326;
-  box-shadow:0 5px 22px #35b9f455;
-}
-
-.iconbtn{
-  background:linear-gradient(145deg,#183a60,#0b1d35);
-  border-color:#55c8f244;
+/* Remove every gold/yellow appearance */
+.goldbtn,
+button.goldbtn,
+.btn.goldbtn,
+nav button.active,
+.tab.active{
+  background:linear-gradient(135deg,#2563eb,#06b6d4) !important;
+  color:#fff !important;
+  border:1px solid #38bdf8 !important;
+  box-shadow:0 5px 22px #2563eb35 !important;
 }
 
 .hero{
-  border:1px solid #65d9f5;
+  background:linear-gradient(135deg,#102b55,#123c70,#075985) !important;
+  border:1px solid #38bdf855 !important;
+  box-shadow:0 12px 35px #02061780 !important;
+}
+
+.panel,
+.card,
+.stat,
+.auth-box{
+  border-color:#2563eb55 !important;
+}
+
+.money,
+.link,
+.auth-switch a,
+.auth-box h2{
+  color:#38bdf8 !important;
+}
+
+/* LOGIN / REGISTER / FORGOT PASSWORD */
+.auth-container{
   background:
-    radial-gradient(circle at 90% 0%,#ffffff30,transparent 35%),
-    linear-gradient(125deg,#168acb,#1260a5 55%,#172c67);
-  box-shadow:0 12px 35px #168acb30;
-}
-
-.hero .big{
-  color:#fff;
-}
-
-.stat{
-  background:linear-gradient(145deg,#173c65,#0c203b);
-  border-color:#3b78a8;
-}
-
-.stat strong{
-  color:#6edaff;
-}
-
-.tile{
-  background:linear-gradient(145deg,#183c63,#0b1d35);
-  border-color:#315c83;
-}
-
-.tile small{
-  color:#e5f4ff;
-}
-
-.tile:nth-child(2) span{filter:hue-rotate(35deg)}
-.tile:nth-child(3) span{filter:hue-rotate(80deg)}
-.tile:nth-child(4) span{filter:hue-rotate(180deg)}
-.tile:nth-child(5) span{filter:hue-rotate(220deg)}
-.tile:nth-child(6) span{filter:hue-rotate(280deg)}
-
-.panel{
-  background:linear-gradient(145deg,#142f50,#091a30);
-  border-color:#2d5b83;
-}
-
-label{
-  color:#75d9f5;
-}
-
-input,select{
-  background:#07182d;
-  border-color:#315879;
-}
-
-input:focus,select:focus{
-  border-color:#55c8f2;
-  box-shadow:0 0 0 3px #55c8f225;
-}
-
-.goldbtn{
-  background:linear-gradient(110deg,#1678b9,#5bd5ef,#3196d5);
-  color:#041629;
-  border:1px solid #9beaff;
-  box-shadow:0 6px 20px #168acb35;
-}
-
-.entry{
-  background:linear-gradient(110deg,#163657,#0a1c32);
-  border-color:#2c5277;
-}
-
-.money{
-  color:#72dcff;
-}
-
-.profile{
-  background:linear-gradient(120deg,#19446d,#0c2039);
-  border-color:#3975a2;
-}
-
-.avatar{
-  background:linear-gradient(140deg,#b4f1ff,#39a9e3);
-  color:#08213a;
-}
-
-.tabs{
-  background:#07182d;
-}
-
-.tab.active{
-  background:linear-gradient(110deg,#168acb,#69dcf4);
-  color:#06182b;
-  border-color:#8be7ff;
-}
-
-nav{
-  background:linear-gradient(180deg,#102746f7,#040e20);
-  border-top:1px solid #3a9bd0;
-}
-
-nav button.active{
-  color:#69d9ff;
-  text-shadow:0 0 13px #45c9ff77;
+    radial-gradient(circle at 15% 15%,#2563eb45,transparent 35%),
+    radial-gradient(circle at 85% 85%,#7c3aed35,transparent 35%),
+    #030817 !important;
+  backdrop-filter:blur(15px) !important;
 }
 
 .auth-box{
-  background:linear-gradient(145deg,#17385c,#071529);
-  border-color:#55c8f277;
-  box-shadow:0 20px 60px #0008,0 0 35px #168acb25;
+  background:linear-gradient(160deg,#101d36,#091326 75%) !important;
+  border:1px solid #38bdf866 !important;
+  border-radius:25px !important;
+  box-shadow:0 20px 65px #0009,0 0 35px #2563eb20 !important;
+  padding:25px !important;
+}
+
+.auth-logo{
+  background:linear-gradient(135deg,#2563eb,#06b6d4) !important;
+  color:white !important;
+  border:1px solid #67e8f9 !important;
+  box-shadow:0 0 28px #0ea5e955 !important;
 }
 
 .auth-box h2{
-  color:#73dafa;
+  color:#e0f2fe !important;
 }
 
-.cloud-status{
-  background:#081a30;
-  border-color:#315879;
+.auth-box input,
+.auth-box select{
+  background:#07152b !important;
+  color:#f1f5f9 !important;
+  border:1px solid #2563eb88 !important;
+  border-radius:13px !important;
 }
 
-.toast{
-  background:#65d8f3;
-  color:#06213a;
+.auth-box input:focus{
+  border-color:#38bdf8 !important;
+  box-shadow:0 0 0 3px #38bdf825 !important;
+  outline:none !important;
 }
 
-/* LIGHT MODE */
-body[data-theme="light"]{
-  --bg:#edf6ff;
-  --panel:#fff;
-  --muted:#536b85;
-  --stroke:#c5dced;
-  --white:#102b48;
-  background:linear-gradient(145deg,#f5faff,#e5f1fc);
+.auth-box label{
+  color:#cbd5e1 !important;
 }
 
-body[data-theme="light"] .panel,
-body[data-theme="light"] .stat,
-body[data-theme="light"] .tile,
-body[data-theme="light"] .entry,
-body[data-theme="light"] .profile{
-  background:linear-gradient(145deg,#fff,#eaf4fc);
-  color:#102b48;
-  border-color:#c8deef;
+.auth-switch{
+  color:#cbd5e1 !important;
 }
 
-body[data-theme="light"] .tile small{
-  color:#244361;
+.auth-switch a{
+  color:#38bdf8 !important;
 }
 
-body[data-theme="light"] .stat strong{
-  color:#087bb5;
+.auth-subform.active{
+  animation:blueEnter .35s ease;
 }
 
-body[data-theme="light"] input,
-body[data-theme="light"] select{
-  background:#fff;
-  color:#102b48;
-  border-color:#c5dced;
+@keyframes blueEnter{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
-body[data-theme="light"] nav{
-  background:#fafdffff;
-  border-top-color:#55b9e5;
+/* General buttons and inputs */
+button,
+.btn{
+  transition:all .2s ease !important;
 }
 
-body[data-theme="light"] nav button.active{
-  color:#087bb5;
+button:active,
+.btn:active{
+  transform:scale(.97);
 }
 
-body[data-theme="light"] .tabs .tab.active{
-  background:#54c8ed;
-  color:#06213a;
+input:focus,
+select:focus,
+textarea:focus{
+  border-color:#38bdf8 !important;
+  outline:none !important;
 }
 
-body[data-theme="light"] .auth-box{
-  background:#fff;
+/* Replace common remaining yellow colors */
+[style*="#ffc629"],
+[style*="#f2d39b"],
+[style*="#d6a85f"],
+[style*="gold"]{
+  color:#38bdf8 !important;
+  border-color:#38bdf8 !important;
 }
 
-body[data-theme="light"] .auth-box h2{
-  color:#087bb5;
-}
-
-body[data-theme="light"] .cloud-status{
-  background:#f0f7fd;
+/* Blue selection */
+::selection{
+  background:#2563eb;
+  color:white;
 }
 
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap');
