@@ -230,6 +230,7 @@ body[data-theme="light"] .cloud-status{background:#f4f7fc;color:#58677d}
 <script>
 const $=id=>document.getElementById(id),today=new Date().toISOString().slice(0,10);
 let works=JSON.parse(localStorage.getItem('wdp_works')||'[]'),payments=JSON.parse(localStorage.getItem('wdp_payments')||'[]'),profile=JSON.parse(localStorage.getItem('wdp_profile')||'{"name":"Anas","currency":"IQD"}');
+  rides=JSON.parse(localStorage.getItem('wdp_rides')||'[]');
 $('workDate').value=today;$('payDate').value=today;$('userName').value=profile.name;
 setTheme(localStorage.getItem('wdp_theme')||'dark');
 $('cloudBackup').onclick=cloudBackup;
@@ -251,7 +252,55 @@ function entry(x,type,index){return `<div class="entry"><div><b>${safe(x.date)}<
 function deleteWork(i){if(confirm('ئەم ڕۆژە بسڕدرێتەوە؟')){works.splice(i,1);persist();toast('ڕۆژی کار سڕایەوە')}}
 function deletePayment(i){if(confirm('ئەم پارەیە بسڕدرێتەوە؟')){payments.splice(i,1);persist();toast('پارەکە سڕایەوە')}}
 function persist(){localStorage.setItem('wdp_works',JSON.stringify(works));localStorage.setItem('wdp_payments',JSON.stringify(payments));render();if(typeof window.persist==='function')window.persist()}
-function render(){
+localStorage.setItem('wdp_rides',JSON.stringify(rides));
+function renderTransport(){
+  const days = new Set(rides.map(x=>x.date)).size;
+  const trips = rides.reduce((s,x)=>s+(Number(x.count)||1),0);
+
+  $('rideDays').textContent = days;
+  $('rideTrips').textContent = trips;
+
+  const currencies = [...new Set(rides.map(x=>x.currency))];
+
+  $('rideStats').innerHTML = currencies.length
+    ? currencies.map(c=>{
+        const total = rides
+          .filter(x=>x.currency===c)
+          .reduce((s,x)=>s+(Number(x.amount)||0)*(Number(x.count)||1),0);
+        return `<div class="entry">
+          <div>کۆی خەرجی هاتوچۆ <small>${c}</small></div>
+          <div class="money">${fmt(total,c)}</div>
+        </div>`;
+      }).join('')
+    : '<div class="empty">هێشتا هاتوچۆ تۆمار نەکراوە</div>';
+
+  const sorted = rides.map((x,i)=>({...x,i}))
+    .sort((a,b)=>b.date.localeCompare(a.date));
+
+  $('rideList').innerHTML = sorted.length
+    ? sorted.map(x=>`<div class="entry">
+        <div>
+          <b>${safe(x.driver)}</b>
+          <small>${safe(x.date)} · ${x.count} ڕۆشتن</small>
+          <small>نرخی هەر ڕۆشتن: ${fmt(x.amount,x.currency)}</small>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="money">${fmt(x.amount*x.count,x.currency)}</div>
+          <button class="delete" onclick="deleteRide(${x.i})">🗑</button>
+        </div>
+      </div>`).join('')
+    : '<div class="empty">هیچ ڕۆشتنێک تۆمار نەکراوە</div>';
+}
+
+function deleteRide(i){
+  if(confirm('ئەم تۆمارەی هاتوچۆ بسڕدرێتەوە؟')){
+    rides.splice(i,1);
+    persist();
+    toast('تۆماری هاتوچۆ سڕایەوە');
+  }
+}
+window.deleteRide = deleteRide;
+function render(){localStorage.setItem('wdp_rides',JSON.stringify(rides));
  const c=profile.currency||'IQD',earned=sum(works,c),paid=sum(payments,c);
  $('helloName').textContent=profile.name;$('profileName').textContent=profile.name;$('userName').value=profile.name;
  $('heroTotal').textContent=fmt(earned-paid,c);$('days').textContent=works.length;$('hours').textContent=works.reduce((s,x)=>s+(x.hours||0),0);$('paid').textContent=new Intl.NumberFormat('en-US').format(paid);$('due').textContent=new Intl.NumberFormat('en-US').format(earned-paid);
@@ -262,8 +311,31 @@ function render(){
  $('payList').innerHTML=pays.length?pays.map(x=>entry(x,'pay',x.i)).join(''):'<div class="empty">هیچ پارەدانێک نییە</div>';
  const currencies=[...new Set([...works,...payments].map(x=>x.currency))];if(!currencies.length)currencies.push(c);
  $('reportContent').innerHTML=currencies.map(cur=>`<div class="entry"><div>کۆی مووچە <small>${cur}</small></div><div class="money">${fmt(sum(works,cur),cur)}</div></div><div class="entry"><div>پارەی وەرگیراو</div><div class="money">${fmt(sum(payments,cur),cur)}</div></div><div class="entry"><div>پارەی ماوە</div><div class="money">${fmt(sum(works,cur)-sum(payments,cur),cur)}</div></div>`).join('<br>');
- historyRender('all');
+renderTransport(); historyRender('all');
+
+$('saveRide').onclick = ()=>{
+  const driver = $('rideDriver').value.trim();
+  const date = $('rideDate').value;
+  const amount = Number($('rideFare').value);
+  const count = Number($('rideCount').value);
+  const currency = $('rideCurrency').value;
+
+  if(!driver || !date || amount<=0 || count<1 || !Number.isInteger(count)){
+    return toast('زانیارییەکان بە دروستی پڕبکەرەوە');
+  }
+
+  rides.push({driver,date,amount,count,currency});
+
+  $('rideDriver').value = '';
+  $('rideFare').value = '';
+  $('rideCount').value = 1;
+
+  persist();
+  toast('هاتوچۆ بە سەرکەوتوویی تۆمار کرا');
+};
+              
 }
+  
 function historyRender(f){let a=[];if(f!=='pay')a.push(...works.map((x,i)=>({...x,type:'work',i})));if(f!=='work')a.push(...payments.map((x,i)=>({...x,type:'pay',i})));a.sort((x,y)=>y.date.localeCompare(x.date));$('historyList').innerHTML=a.length?a.map(x=>entry(x,x.type,x.i)).join(''):'<div class="empty">هیچ تۆمارێک نییە</div>'}
 function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.go===id));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
@@ -395,7 +467,7 @@ window.persist = async function () {
   if (!currentUser) return;
   try {
     await setDoc(userDataRef(), {
-      works, payments, profile, updatedAt: serverTimestamp()
+      works, payments,rides, profile, updatedAt: serverTimestamp()
     }, { merge: true });
   } catch (e) {
     toast(authMessage(e));
@@ -465,14 +537,16 @@ onAuthStateChanged(auth, async (user) => {
     const ref = userDataRef();
     const first = await getDoc(ref);
     if (!first.exists()) {
-      profile = { name: user.displayName || user.email?.split("@")[0] || "WORKDAY PRO", currency: "IQD" };
+     profile = { name: user.displayName || user.email?.split("@")[0] || "WORKDAY PRO", currency: "IQD" };
+      rides = [];
       works = [];
       payments = [];
-      await setDoc(ref, { works, payments, profile, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      await setDoc(ref, { works, payments,rides, profile, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
     } else {
       const data = first.data();
       works = Array.isArray(data.works) ? data.works : [];
       payments = Array.isArray(data.payments) ? data.payments : [];
+      rides = Array.isArray(data.rides) ? data.rides : [];
       profile = data.profile || { name: user.displayName || "WORKDAY PRO", currency: "IQD" };
     }
     $("userName").value = profile.name || "";
@@ -480,6 +554,7 @@ onAuthStateChanged(auth, async (user) => {
       if (!snap.exists()) return;
       const data = snap.data();
       works = Array.isArray(data.works) ? data.works : [];
+      rides = Array.isArray(data.rides) ? data.rides : [];
       payments = Array.isArray(data.payments) ? data.payments : [];
       profile = data.profile || profile;
       render();
@@ -502,4 +577,56 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-</body></html>
+<section id="transport" class="screen">
+  <div class="eyebrow">TRANSPORT</div>
+  <h1>🚕 بەشی هاتوچۆ</h1>
+  <p class="muted">تۆمارکردنی ڕۆشتن و پارەی سایەق</p>
+
+  <div class="stats">
+    <div class="stat">
+      <small>کۆی ڕۆژەکان</small>
+      <strong id="rideDays">0</strong>
+    </div>
+    <div class="stat">
+      <small>کۆی ڕۆشتنەکان</small>
+      <strong id="rideTrips">0</strong>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>➕ تۆمارکردنی ڕۆشتن</h2>
+    <label>ناوی سایەق</label>
+    <input id="rideDriver" placeholder="ناوی سایەق">
+
+    <label>بەروار</label>
+    <input id="rideDate" type="date">
+
+    <label>نرخی هەر ڕۆشتنێک</label>
+    <input id="rideFare" type="number" placeholder="10000">
+
+    <label>ژمارەی ڕۆشتن</label>
+    <input id="rideCount" type="number" min="1" value="1">
+
+    <label>دراو</label>
+    <select id="rideCurrency">
+      <option value="IQD">IQD</option>
+      <option value="USD">USD</option>
+    </select>
+
+    <button class="btn goldbtn full" id="saveRide">
+      ✓ تۆمارکردنی هاتوچۆ
+    </button>
+  </div>
+
+  <div class="panel">
+    <h2>💰 کۆی خەرجی هاتوچۆ</h2>
+    <div id="rideStats"></div>
+  </div>
+
+  <div class="panel">
+    <h2>📋 مێژووی هاتوچۆ</h2>
+    <div class="list" id="rideList"></div>
+  </div>
+</section>
+  /<body></<html>
+        
