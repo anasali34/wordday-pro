@@ -8,6 +8,275 @@
 
 /* WORKDAY PRO 2.0 — PREMIUM REDESIGN */
 <style>
+/* WORKDAY PRO — NEW LUXURY DESIGN */
+:root{
+  --bg:#050b18;
+  --panel:#101d33;
+  --gold:#f5c451;
+  --muted:#a9b7ce;
+  --stroke:#293b59;
+  --white:#f6f8ff;
+}
+
+body{
+  background:
+    radial-gradient(ellipse at top right,#19345c 0,transparent 38%),
+    radial-gradient(ellipse at bottom left,#30230c 0,transparent 35%),
+    #050b18;
+  font-family:'Noto Sans Arabic',sans-serif;
+}
+
+.app{
+  max-width:520px;
+  padding:18px 15px 105px;
+}
+
+header{
+  padding:12px;
+  border:1px solid #ffffff12;
+  border-radius:22px;
+  background:linear-gradient(135deg,#142642dd,#091426ee);
+  box-shadow:0 10px 30px #0005;
+}
+
+.logo,.auth-logo{
+  background:linear-gradient(145deg,#fff0ad,#e9b83e 55%,#9b650b);
+  box-shadow:0 5px 20px #f5c45135;
+}
+
+.iconbtn{
+  background:linear-gradient(145deg,#172b49,#0b172b);
+  border:1px solid #ffffff20;
+  transition:.2s;
+}
+
+.iconbtn:active,.tile:active,.btn:active{
+  transform:scale(.96);
+}
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #ffe18b;
+  border-radius:26px;
+  padding:23px 20px;
+  background:
+    radial-gradient(circle at 90% 0%,#fff3b455,transparent 35%),
+    linear-gradient(125deg,#f3c34e,#a66e13 58%,#172d37);
+  box-shadow:0 12px 35px #e2a82b25;
+}
+
+.hero:after{
+  content:"";
+  position:absolute;
+  width:150px;
+  height:150px;
+  border:1px solid #ffffff25;
+  border-radius:50%;
+  left:-55px;
+  top:-65px;
+}
+
+.hero .big{
+  font-size:31px;
+  text-shadow:0 3px 12px #0003;
+}
+
+.stat{
+  border:1px solid #ffffff16;
+  border-radius:21px;
+  padding:17px;
+  background:linear-gradient(145deg,#172b49,#0b172b);
+  box-shadow:0 7px 20px #0002;
+  transition:.2s;
+}
+
+.stat strong{
+  color:#ffda78;
+  font-size:23px;
+}
+
+.tile{
+  border:1px solid #ffffff18;
+  border-radius:19px;
+  padding:16px 5px;
+  background:linear-gradient(145deg,#172c4b,#0a172b);
+  box-shadow:0 6px 17px #0002;
+  transition:.2s;
+}
+
+.tile span{
+  font-size:26px;
+  filter:drop-shadow(0 3px 5px #0005);
+}
+
+.tile small{
+  font-weight:700;
+  color:#e2e9f6;
+}
+
+.panel{
+  border:1px solid #ffffff17;
+  border-radius:24px;
+  padding:19px;
+  background:linear-gradient(145deg,#142541ee,#091528f5);
+  box-shadow:0 10px 28px #0003;
+}
+
+h1{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-.4px;
+}
+
+h2{
+  font-weight:800;
+}
+
+.eyebrow{
+  letter-spacing:1px;
+  text-shadow:0 0 15px #f5c45155;
+}
+
+label{
+  color:#f6d27c;
+  font-weight:800;
+}
+
+input,select{
+  border:1px solid #ffffff20;
+  border-radius:15px;
+  background:#071326;
+  padding:14px;
+  transition:.2s;
+}
+
+input:focus,select:focus{
+  border-color:#f5c451;
+  box-shadow:0 0 0 3px #f5c45120;
+}
+
+.btn{
+  border-radius:16px;
+  transition:.2s;
+}
+
+.goldbtn{
+  background:linear-gradient(110deg,#b77c16,#ffe28a,#d69a25);
+  color:#211704;
+  box-shadow:0 6px 18px #e8b53b25;
+}
+
+.redbtn{
+  box-shadow:0 6px 18px #a9233525;
+}
+
+.entry{
+  border:1px solid #ffffff15;
+  border-radius:17px;
+  padding:15px;
+  background:linear-gradient(110deg,#142541,#0a172a);
+  box-shadow:0 5px 15px #0002;
+}
+
+.money{
+  color:#ffd36b;
+  font-weight:900;
+}
+
+.profile{
+  border-radius:21px;
+  background:linear-gradient(120deg,#1b3455,#0c1a30);
+  border:1px solid #ffffff1c;
+}
+
+.avatar{
+  box-shadow:0 5px 17px #f5c45135;
+}
+
+.tabs{
+  padding:5px;
+  border-radius:16px;
+  background:#071326;
+}
+
+.tab{
+  border-radius:12px;
+  transition:.2s;
+}
+
+.tab.active{
+  background:linear-gradient(110deg,#b77c16,#ffe28a);
+  color:#211704;
+  border-color:transparent;
+  font-weight:900;
+}
+
+nav{
+  background:linear-gradient(180deg,#0c1930f5,#030917);
+  border-top:1px solid #f5c45166;
+  box-shadow:0 -8px 30px #0005;
+  padding-top:11px;
+}
+
+nav button{
+  border-radius:13px;
+  transition:.2s;
+}
+
+nav button.active{
+  color:#ffd36b;
+  text-shadow:0 0 12px #f5c45166;
+}
+
+.auth-box{
+  border:1px solid #f5c45188;
+  background:linear-gradient(145deg,#142541,#060e1d);
+  box-shadow:0 20px 60px #0008,0 0 35px #f5c45118;
+}
+
+.auth-box h2{
+  color:#ffdc79;
+}
+
+.cloud-status{
+  border-radius:15px;
+  background:#071326;
+}
+
+.delete{
+  border-radius:11px;
+}
+
+.toast{
+  box-shadow:0 8px 25px #0005;
+  border:1px solid #fff4;
+  padding:12px 20px;
+  border-radius:16px;
+}
+
+body[data-theme="light"] .hero{
+  color:#fff;
+}
+
+body[data-theme="light"] .panel,
+body[data-theme="light"] .entry,
+body[data-theme="light"] .stat,
+body[data-theme="light"] .tile{
+  box-shadow:0 7px 22px #23395b12;
+}
+
+body[data-theme="light"] .tile small{
+  color:#263750;
+}
+
+@media(max-width:380px){
+  .app{padding-left:11px;padding-right:11px}
+  .hero .big{font-size:25px}
+  .stat strong{font-size:19px}
+  .tile small{font-size:9px}
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap');
 :root{--bg:#050d20;--panel:#0c1930;--gold:#ffc629;--muted:#aab7ce;--stroke:#2a4168;--white:#f7f9ff}
 *{box-sizing:border-box}body{margin:0;color:var(--white);font-family:'Noto Sans Arabic',system-ui,sans-serif;background:radial-gradient(ellipse at 15% 0%,#102c5a 0,transparent 40%),var(--bg);min-height:100vh}
