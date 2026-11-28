@@ -5,6 +5,345 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta id="themeColorMeta" name="theme-color" content="#050d20">
 <title>WORKDAY PRO — Work • Track • Earn</title>
+
+/* WORKDAY PRO 2.0 — PREMIUM REDESIGN */
+
+:root{
+  --bg:#050b18;
+  --panel:#101d33;
+  --gold:#f6c84b;
+  --muted:#a8b6cc;
+  --stroke:#263c5d;
+  --white:#f7f9ff;
+}
+
+body{
+  background:
+    radial-gradient(ellipse at 50% -15%,#263e70 0%,transparent 48%),
+    linear-gradient(145deg,#050b18,#09152a 65%,#050b18);
+  letter-spacing:.1px;
+}
+
+.app{
+  max-width:510px;
+  padding:18px 15px 105px;
+}
+
+header{
+  padding:12px;
+  border:1px solid #34496a;
+  border-radius:22px;
+  background:rgba(12,25,48,.88);
+  backdrop-filter:blur(16px);
+  box-shadow:0 8px 30px #0003;
+}
+
+.logo,.auth-logo{
+  box-shadow:0 5px 20px #ffc62935;
+}
+
+.brand b{
+  letter-spacing:.5px;
+  font-weight:900;
+}
+
+.iconbtn{
+  border-radius:15px;
+  transition:.2s;
+}
+
+.iconbtn:active,.tile:active,.btn:active{
+  transform:scale(.96);
+}
+
+h1{
+  font-size:25px;
+  font-weight:900;
+  margin:13px 0 7px;
+}
+
+h2{
+  font-size:17px;
+  font-weight:900;
+}
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #ffe08a;
+  border-radius:27px;
+  padding:23px 20px;
+  background:
+    radial-gradient(circle at 90% 10%,#fff5b755,transparent 40%),
+    linear-gradient(125deg,#f5c84a,#b77a14 55%,#263c32);
+  box-shadow:0 12px 35px #e4a92320;
+}
+
+.hero:after{
+  content:"♛";
+  position:absolute;
+  left:12px;
+  bottom:-35px;
+  font-size:110px;
+  color:#fff;
+  opacity:.09;
+}
+
+.hero .big{
+  font-size:32px;
+  font-weight:900;
+  margin-top:12px;
+}
+
+.stats{
+  gap:11px;
+  margin-top:15px;
+}
+
+.stat{
+  min-height:115px;
+  border-radius:21px;
+  padding:17px;
+  background:linear-gradient(145deg,#172c4c,#0c192e);
+  border:1px solid #304968;
+  box-shadow:0 7px 20px #0002;
+  transition:.2s;
+}
+
+.stat strong{
+  font-size:23px;
+  font-weight:900;
+  color:#ffda73;
+}
+
+.stat small{
+  line-height:1.8;
+}
+
+.sectionhead{
+  margin:25px 3px 13px;
+}
+
+.sectionhead h2{
+  border-right:3px solid var(--gold);
+  padding-right:10px;
+}
+
+.tiles{
+  gap:11px;
+}
+
+.tile{
+  min-height:105px;
+  border-radius:19px;
+  padding:15px 5px;
+  background:linear-gradient(145deg,#192e4c,#0b172a);
+  border:1px solid #314867;
+  box-shadow:0 5px 15px #0002;
+  transition:.2s;
+}
+
+.tile span{
+  font-size:27px;
+  margin-bottom:9px;
+}
+
+.tile small{
+  font-size:11px;
+  font-weight:700;
+}
+
+.panel{
+  border:1px solid #354b6c;
+  border-radius:24px;
+  padding:20px;
+  margin-top:15px;
+  background:
+    linear-gradient(145deg,#142744,#0a162a);
+  box-shadow:0 10px 28px #0002;
+}
+
+label{
+  font-size:12px;
+  margin:15px 0 8px;
+}
+
+input,select{
+  border:1px solid #344a69;
+  border-radius:15px;
+  background:#071326;
+  padding:14px;
+  min-height:49px;
+  transition:.2s;
+}
+
+input:focus,select:focus{
+  border-color:#f6c84b;
+  box-shadow:0 0 0 3px #f6c84b20;
+}
+
+.btn{
+  border-radius:16px;
+  min-height:49px;
+  transition:.2s;
+}
+
+.goldbtn{
+  background:linear-gradient(110deg,#b77b0d,#ffe38a,#d39a19);
+  box-shadow:0 5px 18px #e5b33125;
+  font-weight:900;
+}
+
+.entry{
+  border:1px solid #304665;
+  border-radius:17px;
+  padding:15px;
+  background:linear-gradient(120deg,#142641,#0b172a);
+  min-height:68px;
+}
+
+.entry b{
+  font-size:13px;
+}
+
+.money{
+  color:#ffda73;
+  font-weight:900;
+}
+
+.tabs{
+  gap:8px;
+}
+
+.tab{
+  border-radius:13px;
+  padding:11px 5px;
+  font-weight:700;
+}
+
+.tab.active{
+  background:#283c5b;
+  border-color:#f6c84b;
+  color:#ffda73;
+}
+
+nav{
+  width:min(510px,100%);
+  padding:11px 13px calc(11px + env(safe-area-inset-bottom));
+  background:rgba(5,12,27,.96);
+  backdrop-filter:blur(20px);
+  border-top:1px solid #b88b30;
+  box-shadow:0 -8px 25px #0004;
+}
+
+nav button{
+  font-weight:700;
+  transition:.2s;
+}
+
+nav button span{
+  font-size:23px;
+  margin-bottom:3px;
+}
+
+nav button.active{
+  color:#ffcf45;
+  text-shadow:0 0 15px #ffc62955;
+}
+
+.profile{
+  border-radius:21px;
+  background:linear-gradient(120deg,#192e4b,#0c1b31);
+  padding:18px;
+}
+
+.avatar{
+  box-shadow:0 4px 16px #ffc62930;
+}
+
+.auth-container{
+  backdrop-filter:blur(18px);
+}
+
+.auth-box{
+  border-radius:30px;
+  padding:32px 23px;
+  box-shadow:0 20px 70px #0008,0 0 30px #ffc62918;
+}
+
+.auth-logo{
+  border-radius:23px;
+}
+
+.auth-box h2{
+  font-size:24px;
+}
+
+.cloud-status{
+  border-radius:15px;
+  line-height:1.9;
+}
+
+.delete{
+  border-radius:11px;
+}
+
+.toast{
+  box-shadow:0 5px 25px #0005;
+  border:1px solid #ffe18a;
+  z-index:200;
+}
+
+/* LIGHT MODE */
+
+body[data-theme="light"]{
+  background:linear-gradient(145deg,#f4f7fc,#e7edf7);
+}
+
+body[data-theme="light"] header,
+body[data-theme="light"] .panel{
+  background:linear-gradient(145deg,#fff,#f1f5fc);
+  border-color:#d4ddec;
+  box-shadow:0 8px 24px #20385a10;
+}
+
+body[data-theme="light"] .stat,
+body[data-theme="light"] .tile,
+body[data-theme="light"] .entry,
+body[data-theme="light"] .profile{
+  background:linear-gradient(145deg,#fff,#edf2fa);
+  border-color:#d5deeb;
+}
+
+body[data-theme="light"] .stat strong,
+body[data-theme="light"] .money{
+  color:#9a6900;
+}
+
+body[data-theme="light"] input,
+body[data-theme="light"] select{
+  background:#fff;
+  border-color:#d0d9e7;
+}
+
+body[data-theme="light"] nav{
+  background:rgba(255,255,255,.96);
+}
+
+body[data-theme="light"] .tab.active{
+  background:#fff5d8;
+}
+
+body[data-theme="light"] .theme-choice{
+  border-color:#d3dce9;
+}
+
+@media(max-width:380px){
+  .app{padding-left:11px;padding-right:11px}
+  .stat{padding:13px}
+  .hero .big{font-size:26px}
+  .tile small{font-size:9px}
+}
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap');
 :root{--bg:#050d20;--panel:#0c1930;--gold:#ffc629;--muted:#aab7ce;--stroke:#2a4168;--white:#f7f9ff}
